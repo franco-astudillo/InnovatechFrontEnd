@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { useMiPerfilViewModel } from '../../viewmodels/useMiPerfilViewModel';
 import CollapsibleCard from '../../components/CollapsibleCard';
-import { globalStyles, colors } from '../../components/theme';
+import CustomCard from '../../components/CustomCard';
+import { globalStyles, colors, palette, typography } from '../../components/theme';
+
+
 
 const MiPerfilView = () => {
   const { perfil, proyectos, tareas, loading, error } = useMiPerfilViewModel();
@@ -26,35 +29,36 @@ const MiPerfilView = () => {
   return (
     <div style={{ padding: '10px', maxWidth: '800px', margin: '0 auto', fontFamily: 'sans-serif' }}>
       {/* Título principal en gris muy oscuro */}
-      <h2 style={{ marginBottom: '25px', color: '#1f2937' }}>Mi Perfil</h2>
+      <h2 style={{ marginBottom: '25px', color: colors.text }}>Mi Perfil</h2>
 
       {/* HEADER DEL PERFIL: ESCALA DE GRISES CORPORATIVA */}
-      <div style={{ ...globalStyles.card, marginBottom: '25px', display: 'flex', alignItems: 'center', gap: '20px', backgroundColor: '#ffffff', border: '1px solid #d1d5db', boxShadow: '0 2px 4px rgba(0,0,0,0.05)' }}>
+      <CustomCard style={{ marginBottom: '25px', display: 'flex', alignItems: 'center', gap: '20px' }}>
         {/* Círculo del Avatar: Fondo gris oscuro sólido */}
-        <div style={{ width: '80px', height: '80px', borderRadius: '50%', backgroundColor: '#374151', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '32px', fontWeight: 'bold', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}>
+        <div style={{ width: '80px', height: '80px', borderRadius: '50%', backgroundColor: palette.grey700, color: colors.white, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: typography.sizes.giant, fontWeight: 'bold', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}>
           {perfil.nombre ? perfil.nombre.charAt(0).toUpperCase() : 'U'}
         </div>
         <div>
-          <h3 style={{ margin: '0 0 5px 0', color: '#1f2937', fontSize: '24px' }}>{perfil.nombre}</h3>
-          <p style={{ margin: '0', color: '#4b5563', fontSize: '16px' }}>
-            <span style={{ fontWeight: 'bold', color: '#374151' }}>Rol actual:</span> {perfil.cargo?.nombreCargo || perfil.categoria?.categoria || 'Sin Categoría'}
+          <h3 style={{ margin: '0 0 5px 0', color: colors.text, fontSize: typography.sizes.xxl }}>{perfil.nombre}</h3>
+          <p style={{ margin: '0', color: colors.textSecondary, fontSize: typography.sizes.lg }}>
+            <span style={{ fontWeight: 'bold', color: colors.text }}>Rol actual:</span> {perfil.cargo?.nombreCargo || perfil.categoria?.categoria || 'Sin Categoría'}
           </p>
         </div>
-      </div>
+      </CustomCard>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
         
         <CollapsibleCard title="Datos Personales y Laborales" isOpen={isOpenDatos} setIsOpen={setIsOpenDatos}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '15px' }}>
-            <div style={{ padding: '10px', backgroundColor: '#ffffff', border: '1px solid #e5e7eb', borderRadius: '4px' }}>
-              <label style={{ ...globalStyles.label, color: '#6b7280', display: 'block', marginBottom: '4px' }}>Correo Electrónico</label>
-              <p style={{ margin: 0, fontSize: '16px', fontWeight: '500', color: '#374151' }}>{perfil.email}</p>
-            </div>
-            <div style={{ padding: '10px', backgroundColor: '#ffffff', border: '1px solid #e5e7eb', borderRadius: '4px' }}>
-              <label style={{ ...globalStyles.label, color: '#6b7280', display: 'block', marginBottom: '4px' }}>Cargo</label>
-              <p style={{ margin: 0, fontSize: '16px', fontWeight: '500', color: '#374151' }}>{perfil.cargo?.nombreCargo || 'N/A'}</p>
-            </div>
+            <CustomCard>
+              <label style={{ ...globalStyles.label, color: colors.textSecondary, display: 'block', marginBottom: '4px' }}>Correo Electrónico</label>
+              <p style={{ margin: 0, fontSize: '16px', fontWeight: '500', color: colors.text }}>{perfil.email}</p>
+            </CustomCard>
+            <CustomCard>
+              <label style={{ ...globalStyles.label, color: colors.textSecondary, display: 'block', marginBottom: '4px' }}>Cargo</label>
+              <p style={{ margin: 0, fontSize: '16px', fontWeight: '500', color: colors.text }}>{perfil.cargo?.nombreCargo || 'N/A'}</p>
+            </CustomCard>
           </div>
+
         </CollapsibleCard>
 
         {/* PROYECTOS DONDE ES JEFE */}
@@ -64,16 +68,16 @@ const MiPerfilView = () => {
           ) : (
             <ul style={globalStyles.list}>
               {proyectosEnCurso.map((p, index) => (
-                <li key={index} style={{ ...globalStyles.listItem, flexDirection: 'column', alignItems: 'flex-start', backgroundColor: '#ffffff', padding: '15px', border: '1px solid #e5e7eb', borderRadius: '4px', marginBottom: '10px' }}>
-                  <h4 style={{ margin: '0 0 8px 0', color: '#1f2937' }}>{p.nombreProyecto}</h4>
-                  <p style={{ margin: '0 0 4px 0', fontSize: '14px', color: '#4b5563' }}>
-                    <strong style={{ color: '#374151' }}>Descripción:</strong> {p.descripcionProyecto}
+                <CustomCard key={index} style={{ flexDirection: 'column', alignItems: 'flex-start', marginBottom: '10px' }}>
+                  <h4 style={{ margin: '0 0 8px 0', color: colors.text }}>{p.nombreProyecto}</h4>
+                  <p style={{ margin: '0 0 4px 0', fontSize: '14px', color: colors.textSecondary }}>
+                    <strong style={{ color: colors.text }}>Descripción:</strong> {p.descripcionProyecto}
                   </p>
                   {/* Etiqueta de Estado en tonos grises */}
-                  <span style={{ fontSize: '12px', padding: '2px 8px', borderRadius: '10px', backgroundColor: '#f3f4f6', color: '#374151', border: '1px solid #d1d5db', marginTop: '5px', fontWeight: '500' }}>
+                  <span style={{ fontSize: '12px', padding: '2px 8px', borderRadius: '10px', backgroundColor: '#f3f4f6', color: colors.text, border: '1px solid #d1d5db', marginTop: '5px', fontWeight: '500' }}>
                     Estado: ACTIVO
                   </span>
-                </li>
+                </CustomCard>
               ))}
             </ul>
           )}
@@ -86,27 +90,27 @@ const MiPerfilView = () => {
           ) : (
             <ul style={globalStyles.list}>
               {tareasEnCurso.map((asignacion, index) => (
-                <li key={index} style={{ ...globalStyles.listItem, flexDirection: 'column', alignItems: 'flex-start', backgroundColor: '#ffffff', padding: '15px', border: '1px solid #e5e7eb', borderRadius: '4px', marginBottom: '10px' }}>
-                  
-                  <h4 style={{ margin: '0 0 8px 0', color: '#1f2937' }}>
+                <CustomCard key={index} style={{ flexDirection: 'column', alignItems: 'flex-start', marginBottom: '10px' }}>
+
+                  <h4 style={{ margin: '0 0 8px 0', color: colors.text }}>
                     {asignacion.tarea?.nombreTareas || 'Tarea sin nombre'}
                   </h4>
-                  
-                  <p style={{ margin: '0 0 5px 0', fontSize: '14px', color: '#4b5563' }}>
-                    <strong style={{ color: '#374151' }}>Proyecto:</strong> {asignacion.tarea?.proyecto?.nombreProyecto || 'N/A'}
+
+                  <p style={{ margin: '0 0 5px 0', fontSize: '14px', color: colors.textSecondary }}>
+                    <strong style={{ color: colors.text }}>Proyecto:</strong> {asignacion.tarea?.proyecto?.nombreProyecto || 'N/A'}
                   </p>
-                  
+
                   <div style={{ display: 'flex', gap: '10px', marginTop: '5px' }}>
-                    <p style={{ margin: 0, fontSize: '13px', color: '#6b7280' }}>
+                    <p style={{ margin: 0, fontSize: '13px', color: colors.textSecondary }}>
                       Asignado el: {new Date(asignacion.fechaAsignacion).toLocaleDateString()}
                     </p>
                     {asignacion.tarea?.progreso && (
-                      <span style={{ fontSize: '12px', padding: '2px 8px', borderRadius: '10px', backgroundColor: '#f3f4f6', color: '#374151', border: '1px solid #d1d5db', fontWeight: '500' }}>
+                      <span style={{ fontSize: '12px', padding: '2px 8px', borderRadius: '10px', backgroundColor: '#f3f4f6', color: colors.text, border: '1px solid #d1d5db', fontWeight: '500' }}>
                         {asignacion.tarea.progreso}
                       </span>
                     )}
                   </div>
-                </li>
+                </CustomCard>
               ))}
             </ul>
           )}
