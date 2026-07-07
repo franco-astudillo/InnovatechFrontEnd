@@ -22,8 +22,11 @@ export const useMetricasViewModel = () => {
         TableroService.getTareas().catch(() => []) 
       ]);
 
-      const activeMetricas = metricasData || [];
+      const activeMetricas = (metricasData || []).sort((a, b) => 
+        new Date(b.fechaCalculo) - new Date(a.fechaCalculo)
+      );
       const todasLasTareas = tareasData || [];
+
       
       const proyectosConProgreso = (proyectosData || []).map(proyecto => {
         

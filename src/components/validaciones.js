@@ -2,7 +2,7 @@
 
 export const validarNombre = (nombre) => {
   if (!nombre || nombre.trim() === '') return "El nombre es obligatorio.";
-  if (nombre.length > 80) return "El nombre no puede superar los 80 caracteres.";
+  if (nombre.length > 80 || nombre.length < 10) return "El nombre no puede superar los 80 caracteres, ni tener menos de 10 caracteres.";
   // Expresión regular que solo permite letras (mayúsculas, minúsculas, acentos, ñ) y espacios.
   const regex = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/;
   if (!regex.test(nombre)) return "El nombre no debe contener números ni caracteres especiales.";

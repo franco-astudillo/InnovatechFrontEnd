@@ -4,18 +4,17 @@ import { globalStyles } from './theme';
 const CollapsibleCard = ({ title, children, isOpen, setIsOpen }) => {
   return (
     <div style={globalStyles.section}>
-      <div 
-        onClick={() => setIsOpen(!isOpen)} 
-        style={{ 
-          display: 'flex', justifyContent: 'space-between', alignItems: 'center', 
-          cursor: 'pointer', borderBottom: isOpen ? '1px solid black' : 'none',
-          paddingBottom: isOpen ? '10px' : '0px', userSelect: 'none'
+      <div
+        onClick={() => setIsOpen(!isOpen)}
+        style={{
+          ...globalStyles.collapsibleHeader,
+          ...(isOpen ? globalStyles.collapsibleHeaderActive : {})
         }}
       >
         <h3 style={{ margin: 0 }}>{title}</h3>
-        <span style={{ fontSize: '14px', fontWeight: 'bold' }}>{isOpen ? '▲ Contraer' : '▼ Expandir'}</span>
+        <span style={globalStyles.collapsibleToggle}>{isOpen ? '▲ Contraer' : '▼ Expandir'}</span>
       </div>
-      {isOpen && ( <div style={{ marginTop: '15px' }}>{children}</div> )}
+      {isOpen && ( <div style={globalStyles.collapsibleContent}>{children}</div> )}
     </div>
   );
 };

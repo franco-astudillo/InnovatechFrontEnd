@@ -2,7 +2,11 @@ import React, { useState } from 'react';
 import { useRecursosViewModel } from '../../viewmodels/useRecursosViewModel';
 import { validarNombre, validarEmail, validarPassword, validarSueldo, validarTextoCorto } from '../../components/validaciones';
 import CollapsibleCard from '../../components/CollapsibleCard';
+import CustomCard from '../../components/CustomCard';
+import CustomButton from '../../components/CustomButton';
 import { globalStyles } from '../../components/theme';
+
+
 
 const RecursosView = () => {
   const { 
@@ -160,23 +164,25 @@ const RecursosView = () => {
   };
 
   return (
-    <div style={{ padding: '10px', maxWidth: '1200px', margin: '0 auto', fontFamily: 'sans-serif' }}>
+    <div style={globalStyles.pageContainer}>
       <h2>Dashboard de Recursos Humanos</h2>
 
-      <div style={{ display: 'flex', gap: '20px', marginBottom: '25px', flexWrap: 'wrap' }}>
-        <div style={globalStyles.card}>
+      <div style={globalStyles.dashboardGrid}>
+        <CustomCard>
           <h4 style={{ margin: '0 0 8px 0' }}>Total Personal</h4>
-          <p style={{ fontSize: '22px', fontWeight: 'bold', margin: '0' }}>{loading ? '...' : usuarios.length}</p>
-        </div>
-        <div style={globalStyles.card}>
+          <p style={globalStyles.kpiValue}>{loading ? '...' : usuarios.length}</p>
+        </CustomCard>
+        <CustomCard>
           <h4 style={{ margin: '0 0 8px 0' }}>Categorías</h4>
-          <p style={{ fontSize: '22px', fontWeight: 'bold', margin: '0' }}>{loading ? '...' : categorias.length}</p>
-        </div>
-        <div style={globalStyles.card}>
+          <p style={globalStyles.kpiValue}>{loading ? '...' : categorias.length}</p>
+        </CustomCard>
+        <CustomCard>
           <h4 style={{ margin: '0 0 8px 0' }}>Cargos</h4>
-          <p style={{ fontSize: '22px', fontWeight: 'bold', margin: '0' }}>{loading ? '...' : cargos.length}</p>
-        </div>
+          <p style={globalStyles.kpiValue}>{loading ? '...' : cargos.length}</p>
+        </CustomCard>
       </div>
+
+
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px', marginBottom: '20px' }}>
         
@@ -192,16 +198,16 @@ const RecursosView = () => {
                 autoComplete="nope"
               />
               {errorCat && <span style={globalStyles.errorText}>{errorCat}</span>}
-            </div>
-            <button type="submit" style={{...globalStyles.btn, height: 'fit-content'}}>Crear</button>
-          </form>
+              </div>
+              <CustomButton type="submit" style={{ height: 'fit-content' }}>Crear</CustomButton>
+              </form>
           <ul style={globalStyles.list}>
             {categorias.length === 0 ? (
               <li style={{ fontStyle: 'italic', color: '#666', padding: '5px 0' }}>No hay categorías registradas.</li>
             ) : categorias.map(c => (
               <li key={c.id} style={globalStyles.listItem}>
                 <span>{c.categoria}</span>
-                <button style={globalStyles.btnDanger} onClick={() => eliminarCategoria(c.id)}>Eliminar</button>
+                <CustomButton variant="danger" onClick={() => eliminarCategoria(c.id)}>Eliminar</CustomButton>
               </li>
             ))}
           </ul>
@@ -219,16 +225,16 @@ const RecursosView = () => {
                 autoComplete="nope"
               />
               {errorCar && <span style={globalStyles.errorText}>{errorCar}</span>}
-            </div>
-            <button type="submit" style={{...globalStyles.btn, height: 'fit-content'}}>Crear</button>
-          </form>
+              </div>
+              <CustomButton type="submit" style={{ height: 'fit-content' }}>Crear</CustomButton>
+              </form>
           <ul style={globalStyles.list}>
             {cargos.length === 0 ? (
               <li style={{ fontStyle: 'italic', color: '#666', padding: '5px 0' }}>No hay cargos registrados.</li>
             ) : cargos.map(c => (
               <li key={c.id} style={globalStyles.listItem}>
                 <span>{c.nombreCargo}</span>
-                <button style={globalStyles.btnDanger} onClick={() => eliminarCargo(c.id)}>Eliminar</button>
+                <CustomButton variant="danger" onClick={() => eliminarCargo(c.id)}>Eliminar</CustomButton>
               </li>
             ))}
           </ul>
@@ -246,23 +252,23 @@ const RecursosView = () => {
               placeholder="ID del Colaborador" required min="1"
               autoComplete="nope"
             />
-            <button type="submit" style={globalStyles.btn} disabled={buscarLoading}>
+            <CustomButton type="submit" disabled={buscarLoading}>
               {buscarLoading ? 'Buscando...' : 'Buscar'}
-            </button>
+            </CustomButton>
             {(usuarioEncontrado || buscarError) && (
-              <button type="button" onClick={handleLimpiarBusqueda} style={globalStyles.btn}>Limpiar</button>
+              <CustomButton type="button" onClick={handleLimpiarBusqueda}>Limpiar</CustomButton>
             )}
           </form>
 
           {buscarError && ( <div style={globalStyles.alertDanger}>{buscarError}</div> )}
 
           {usuarioEncontrado && (
-            <div style={{ border: '1px solid black', padding: '15px', backgroundColor: '#fff', marginTop: '10px' }}>
+            <CustomCard style={{ backgroundColor: '#fff', marginTop: '10px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #ddd', paddingBottom: '8px', marginBottom: '10px' }}>
                 <h4 style={{ margin: 0 }}>Ficha del Trabajador (ID: {usuarioEncontrado.id})</h4>
                 <div style={{ display: 'flex', gap: '8px' }}>
-                  <button style={globalStyles.btnEdit} onClick={() => iniciarEdicion(usuarioEncontrado)}>Editar</button>
-                  <button style={globalStyles.btnDanger} onClick={() => onEliminarTrabajador(usuarioEncontrado.id, usuarioEncontrado.nombre)}>Eliminar</button>
+                  <CustomButton variant="edit" onClick={() => iniciarEdicion(usuarioEncontrado)}>Editar</CustomButton>
+                  <CustomButton variant="danger" onClick={() => onEliminarTrabajador(usuarioEncontrado.id, usuarioEncontrado.nombre)}>Eliminar</CustomButton>
                 </div>
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '8px' }}>
@@ -272,7 +278,7 @@ const RecursosView = () => {
                 <p style={{ margin: '4px 0' }}><strong>Cargo:</strong> {usuarioEncontrado.cargo?.nombreCargo || 'N/A'}</p>
                 <p style={{ margin: '4px 0' }}><strong>Categoría:</strong> {usuarioEncontrado.categoria?.categoria || 'N/A'}</p>
               </div>
-            </div>
+            </CustomCard>
           )}
         </CollapsibleCard>
 
@@ -282,11 +288,11 @@ const RecursosView = () => {
           isOpen={isOpenFormTrabajador} setIsOpen={setIsOpenFormTrabajador}
         >
           {modoEdicion !== null && (
-            <div style={{ backgroundColor: '#fef9c3', border: '1px solid #ca8a04', padding: '10px', marginBottom: '15px', borderRadius: '4px' }}>
+            <div style={globalStyles.alertWarning}>
               <strong>Editar trabajador:</strong> Solo se pueden modificar el nombre, sueldo, cargo y categoría.
-              <button onClick={cancelarEdicion} style={{ ...globalStyles.btn, marginLeft: '15px', fontSize: '12px', padding: '4px 8px' }}>
+              <CustomButton onClick={cancelarEdicion} style={{ ...globalStyles.btnSmall, marginLeft: '15px' }}>
                 Cancelar Edición
-              </button>
+              </CustomButton>
             </div>
           )}
           
@@ -350,9 +356,9 @@ const RecursosView = () => {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', marginTop: '10px' }}>
-              <button type="submit" style={{ ...globalStyles.btn, padding: '10px 20px' }} disabled={loading}>
+              <CustomButton type="submit" style={{ padding: '10px 20px' }} disabled={loading}>
                 {loading ? 'Procesando...' : (modoEdicion !== null ? 'Guardar Cambios' : 'Crear Cuenta y Ficha')}
-              </button>
+              </CustomButton>
             </div>
           </form>
         </CollapsibleCard>
@@ -360,10 +366,11 @@ const RecursosView = () => {
         {/* LISTADO */}
         <CollapsibleCard title="Listado de Trabajadores" isOpen={isOpenListado} setIsOpen={setIsOpenListado}>
           {usuarios.length > 0 && (
-            <p style={{ margin: '0 0 10px 0', fontSize: '0.9rem', color: '#555' }}>
+            <p style={globalStyles.textSecondarySmall}>
               Total: <strong>{usuarios.length}</strong> trabajador(es) registrado(s).
             </p>
           )}
+
           <div style={{ overflowX: 'auto' }}>
             <table style={globalStyles.table}>
               <thead>
@@ -388,8 +395,8 @@ const RecursosView = () => {
                       <td style={globalStyles.td}>${u.sueldo?.toLocaleString() || '0'}</td>
                       <td style={{ ...globalStyles.td, textAlign: 'center' }}>
                         <div style={{ display: 'flex', gap: '6px', justifyContent: 'center' }}>
-                          <button style={globalStyles.btnEdit} onClick={() => iniciarEdicion(u)}>Editar</button>
-                          <button style={globalStyles.btnDanger} onClick={() => onEliminarTrabajador(u.id, u.nombre)}>Eliminar</button>
+                          <CustomButton variant="edit" onClick={() => iniciarEdicion(u)}>Editar</CustomButton>
+                          <CustomButton variant="danger" onClick={() => onEliminarTrabajador(u.id, u.nombre)}>Eliminar</CustomButton>
                         </div>
                       </td>
                     </tr>

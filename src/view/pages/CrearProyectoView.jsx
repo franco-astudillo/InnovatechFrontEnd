@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { useMiProyectoViewModel } from '../../viewmodels/useMiProyectoViewModel';
 import CollapsibleCard from '../../components/CollapsibleCard';
+import CustomCard from '../../components/CustomCard';
+import CustomButton from '../../components/CustomButton';
 import { globalStyles, colors } from '../../components/theme';
+
 
 const CrearProyectoView = () => {
   const { 
@@ -10,7 +13,14 @@ const CrearProyectoView = () => {
   } = useMiProyectoViewModel();
 
   const [isOpenFormulario, setIsOpenFormulario] = useState(true);
-  const [isOpenListado, setIsOpenListado] = useState(true);
+  const [isOpenActivos, setIsOpenActivos] = useState(true);
+  const [isOpenInactivos, setIsOpenInactivos] = useState(false);
+
+
+
+  const proyectosActivos = proyectos?.filter(p => p.activo);
+  const proyectosInactivos = proyectos?.filter(p => !p.activo);
+
 
   const [modoEdicion, setModoEdicion] = useState(null);
   const [formData, setFormData] = useState({
@@ -92,11 +102,11 @@ const CrearProyectoView = () => {
           isOpen={isOpenFormulario} setIsOpen={setIsOpenFormulario}
         >
           {modoEdicion !== null && (
-            <div style={{ backgroundColor: '#fef9c3', border: '1px solid #ca8a04', padding: '10px', marginBottom: '15px', borderRadius: '4px' }}>
-              <strong>Modo Edición:</strong> Estás reconfigurando los parámetros de un proyecto. Los cambios se aplicarán al instante.
-              <button type="button" onClick={cancelarEdicion} style={{ ...globalStyles.btn, marginLeft: '15px', fontSize: '12px', padding: '4px 8px' }}>
-                Cancelar Edición
-              </button>
+            <div style={globalStyles.alertWarning}>
+                <strong>Modo Edición:</strong> Estás reconfigurando los parámetros de un proyecto. Los cambios se aplicarán al instante.
+                <CustomButton type="button" onClick={cancelarEdicion} style={{ ...globalStyles.btnSmall, marginLeft: '15px' }}>
+                  Cancelar Edición
+                </CustomButton>
             </div>
           )}
           
@@ -159,25 +169,26 @@ const CrearProyectoView = () => {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', marginTop: '10px', gridColumn: '1 / -1' }}>
-              <button type="submit" style={{ ...globalStyles.btn, padding: '10px 20px' }} disabled={loading}>
+              <CustomButton type="submit" disabled={loading}>
                 {loading ? 'Procesando...' : (modoEdicion !== null ? 'Guardar Cambios' : 'Registrar Proyecto')}
-              </button>
+              </CustomButton>
             </div>
+
           </form>
         </CollapsibleCard>
       </div>
 
-      {/* TABLA PRINCIPAL DEL DASHBOARD CON ACCIONES */}
-      <CollapsibleCard title="Listado de Control de Proyectos" isOpen={isOpenListado} setIsOpen={setIsOpenListado}>
+      {/* LISTADO DE PROYECTOS ACTIVOS */}
+      <CollapsibleCard title="Listado de Proyectos Activos" isOpen={isOpenActivos} setIsOpen={setIsOpenActivos}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-          {proyectos.length > 0 && (
-            <p style={{ margin: '0', fontSize: '0.9rem', color: '#555' }}>
-              Registros en Base de Datos: <strong>{proyectos.length}</strong> proyecto(s).
+          {proyectosActivos?.length > 0 && (
+            <p style={globalStyles.textSecondarySmall}>
+                 Registros Activos: <strong>{proyectosActivos.length}</strong> proyecto(s).
             </p>
           )}
-          <button type="button" onClick={cargarProyectos} style={globalStyles.btn} disabled={loading}>
+          <CustomButton type="button" onClick={cargarProyectos} disabled={loading}>
             {loading ? 'Sincronizando...' : 'Sincronizar Tabla'}
-          </button>
+          </CustomButton>
         </div>
 
         <div style={{ overflowX: 'auto' }}>
@@ -192,44 +203,84 @@ const CrearProyectoView = () => {
               </tr>
             </thead>
             <tbody>
-              {proyectos.length === 0 ? (
+              {proyectosActivos?.length === 0 ? (
                 <tr>
                   <td colSpan="5" style={{ ...globalStyles.td, textAlign: 'center', fontStyle: 'italic' }}>
-                    {loading ? 'Cargando registros...' : 'No hay proyectos registrados.'}
+                    {loading ? 'Cargando registros...' : 'No hay proyectos activos.'}
                   </td>
                 </tr>
               ) : (
-                proyectos.map(p => (
+                proyectosActivos.map(p => (
                   <tr key={p.id} style={{ backgroundColor: modoEdicion === p.id ? '#fef9c3' : 'transparent' }}>
                     <td style={globalStyles.td}><strong>{p.nombreProyecto}</strong></td>
                     <td style={globalStyles.td}>{p.descripcionProyecto || 'Sin descripción'}</td>
-                    
-                    {/* ETIQUETA VISUAL UNIFICADA */}
                     <td style={globalStyles.td}>
-                      <span style={{
-                        padding: '4px 8px', 
-                        borderRadius: '12px', 
-                        fontSize: '12px', 
-                        fontWeight: 'bold',
-                        backgroundColor: p.activo ? '#dcfce7' : '#fef2f2',
-                        color: p.activo ? '#166534' : '#991b1b'
-                      }}>
-                        {p.activo ? 'ACTIVO' : 'INACTIVO'}
+                      <span style={{ padding: '4px 8px', borderRadius: '12px', fontSize: '12px', fontWeight: 'bold', color: '#035f26' }}>
+                        ACTIVO
                       </span>
                     </td>
-
                     <td style={{ ...globalStyles.td, color: colors.primary, fontWeight: '600' }}>{p.jefeNombre}</td>
                     <td style={{ ...globalStyles.td, textAlign: 'center' }}>
                       <div style={{ display: 'flex', gap: '6px', justifyContent: 'center' }}>
-                        <button type="button" style={globalStyles.btnEdit} onClick={() => iniciarEdicion(p)}>Editar</button>
-                        <button 
-                          type="button" 
-                          style={globalStyles.btnDanger} 
-                          onClick={() => onEliminarProyecto(p.id, p.nombreProyecto)}
-                          disabled={!p.activo}
-                        >
+                        <CustomButton variant="edit" onClick={() => iniciarEdicion(p)}>Editar</CustomButton>
+                        <CustomButton type="button" variant="danger" onClick={() => onEliminarProyecto(p.id, p.nombreProyecto)}>
                           Eliminar
-                        </button>
+                        </CustomButton>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </CollapsibleCard>
+
+      {/* LISTADO DE PROYECTOS INACTIVOS */}
+      <CollapsibleCard title="Listado de Proyectos Inactivos" isOpen={isOpenInactivos} setIsOpen={setIsOpenInactivos}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+          {proyectosInactivos?.length > 0 && (
+            <p style={globalStyles.textSecondarySmall}>
+                 Registros Inactivos: <strong>{proyectosInactivos.length}</strong> proyecto(s).
+            </p>
+          )}
+        </div>
+
+        <div style={{ overflowX: 'auto' }}>
+          <table style={globalStyles.table}>
+            <thead>
+              <tr>
+                <th style={globalStyles.th}>Nombre del Proyecto</th>
+                <th style={globalStyles.th}>Descripción</th>
+                <th style={globalStyles.th}>Estado</th>
+                <th style={globalStyles.th}>Jefe de Proyecto</th>
+                <th style={{ ...globalStyles.th, textAlign: 'center' }}>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {proyectosInactivos?.length === 0 ? (
+                <tr>
+                  <td colSpan="5" style={{ ...globalStyles.td, textAlign: 'center', fontStyle: 'italic' }}>
+                    {loading ? 'Cargando registros...' : 'No hay proyectos inactivos.'}
+                  </td>
+                </tr>
+              ) : (
+                proyectosInactivos.map(p => (
+                  <tr key={p.id} style={{ backgroundColor: modoEdicion === p.id ? '#fef9c3' : 'transparent' }}>
+                    <td style={globalStyles.td}><strong>{p.nombreProyecto}</strong></td>
+                    <td style={globalStyles.td}>{p.descripcionProyecto || 'Sin descripción'}</td>
+                    <td style={globalStyles.td}>
+                      <span style={{ padding: '4px 8px', borderRadius: '12px', fontSize: '12px', fontWeight: 'bold', color: '#991b1b' }}>
+                        INACTIVO
+                      </span>
+                    </td>
+                    <td style={{ ...globalStyles.td, color: colors.primary, fontWeight: '600' }}>{p.jefeNombre}</td>
+                    <td style={{ ...globalStyles.td, textAlign: 'center' }}>
+                      <div style={{ display: 'flex', gap: '6px', justifyContent: 'center' }}>
+                        <CustomButton variant="edit" onClick={() => iniciarEdicion(p)}>Editar</CustomButton>
+                        <CustomButton type="button" variant="danger" disabled>
+                          Eliminar
+                        </CustomButton>
                       </div>
                     </td>
                   </tr>
