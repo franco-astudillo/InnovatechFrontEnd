@@ -65,7 +65,7 @@ const TableroTrabajoView = () => {
           onClick={() => setModalReasignar({ isOpen: true, tarea: tarea, usuarioId: tarea.uidResponsable || '' })}
           style={{ padding: '4px 8px', fontSize: '11px' }}
         >
-          Reasignar
+        🔃 Reasignar
         </CustomButton>
       </div>
 
@@ -85,7 +85,7 @@ const TableroTrabajoView = () => {
           onClick={() => setModalOperativo({ isOpen: true, tarea: tarea, horas: '', informeUrl: '' })}
           style={{ padding: '4px 8px', fontSize: '11px' }}
         >
-          Registro
+        📋 Registro
         </CustomButton>
 
         <CustomButton 
@@ -94,7 +94,7 @@ const TableroTrabajoView = () => {
           onClick={() => onEliminar(tarea.id, tarea.nombreTareas)} 
           style={{ padding: '4px 8px', fontSize: '11px' }}
         >
-          Borrar Tarea
+        ❌ Borrar Tarea
         </CustomButton>
       </div>
     </CustomCard>
@@ -102,7 +102,7 @@ const TableroTrabajoView = () => {
 
   return (
     <div style={{ padding: '10px', maxWidth: '1300px', margin: '0 auto', fontFamily: 'sans-serif' }}>
-      <h2>Tablero Kanban de Operaciones</h2>
+      <h2 style={{color:'#121212'}}>Tablero Kanban de Operaciones</h2>
       {error && <div style={globalStyles.alertDanger}>{error}</div>}
 
       <div style={{ marginBottom: '20px' }}>
@@ -242,7 +242,7 @@ const TableroTrabajoView = () => {
                   }
                 }}
               >
-                Guardar Registro
+              💾 Guardar Registro
               </CustomButton>
             </div>
           </CustomCard>

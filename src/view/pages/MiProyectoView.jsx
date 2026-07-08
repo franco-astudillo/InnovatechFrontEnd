@@ -20,7 +20,7 @@ const MiProyectoView = () => {
 
   return (
     <div style={{ padding: '10px', maxWidth: '1200px', margin: '0 auto', fontFamily: 'sans-serif' }}>
-      <h2>Resumen Corporativo de Proyectos</h2>
+      <h2 style={{color:'#121212'}}>Resumen Corporativo de Proyectos</h2>
 
       {/* Tarjetas de Resumen */}
       <div style={{ display: 'flex', gap: '20px', marginBottom: '25px', flexWrap: 'wrap' }}>
@@ -44,7 +44,7 @@ const MiProyectoView = () => {
       <CollapsibleCard title="Listado de Proyectos Activos" isOpen={isOpenActivos} setIsOpen={setIsOpenActivos}>
         <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '10px' }}>
           <CustomButton type="button" onClick={cargarProyectos} disabled={loading}>
-            {loading ? 'Actualizando...' : 'Actualizar Tabla'}
+            {loading ? 'Actualizando...' : '🔁 Actualizar Tabla'}
           </CustomButton>
         </div>
         <div style={{ overflowX: 'auto' }}>
