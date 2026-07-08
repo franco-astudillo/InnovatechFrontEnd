@@ -93,7 +93,7 @@ const CrearProyectoView = () => {
 
   return (
     <div style={{ padding: '10px', maxWidth: '1200px', margin: '0 auto', fontFamily: 'sans-serif' }}>
-      <h2>Dashboard de Gestión Operativa de Proyectos</h2>
+      <h2 style={{color:'#121212'}}>Dashboard de Gestión Operativa de Proyectos</h2>
 
       {/* FORMULARIO UNIFICADO (POST / PUT) */}
       <div style={{ marginBottom: '20px' }}>
@@ -105,7 +105,7 @@ const CrearProyectoView = () => {
             <div style={globalStyles.alertWarning}>
                 <strong>Modo Edición:</strong> Estás reconfigurando los parámetros de un proyecto. Los cambios se aplicarán al instante.
                 <CustomButton type="button" onClick={cancelarEdicion} style={{ ...globalStyles.btnSmall, marginLeft: '15px' }}>
-                  Cancelar Edición
+                ❌ Cancelar Edición
                 </CustomButton>
             </div>
           )}
@@ -170,7 +170,7 @@ const CrearProyectoView = () => {
 
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', marginTop: '10px', gridColumn: '1 / -1' }}>
               <CustomButton type="submit" disabled={loading}>
-                {loading ? 'Procesando...' : (modoEdicion !== null ? 'Guardar Cambios' : 'Registrar Proyecto')}
+                {loading ? 'Procesando...' : (modoEdicion !== null ? '💾 Guardar Cambios' : '💾 Registrar Proyecto')}
               </CustomButton>
             </div>
 
@@ -187,7 +187,7 @@ const CrearProyectoView = () => {
             </p>
           )}
           <CustomButton type="button" onClick={cargarProyectos} disabled={loading}>
-            {loading ? 'Sincronizando...' : 'Sincronizar Tabla'}
+            {loading ? 'Actualizando...' : '🔁 Actualizar'}
           </CustomButton>
         </div>
 
@@ -222,9 +222,9 @@ const CrearProyectoView = () => {
                     <td style={{ ...globalStyles.td, color: colors.primary, fontWeight: '600' }}>{p.jefeNombre}</td>
                     <td style={{ ...globalStyles.td, textAlign: 'center' }}>
                       <div style={{ display: 'flex', gap: '6px', justifyContent: 'center' }}>
-                        <CustomButton variant="edit" onClick={() => iniciarEdicion(p)}>Editar</CustomButton>
+                        <CustomButton variant="edit" onClick={() => iniciarEdicion(p)}>⚙️ Editar</CustomButton>
                         <CustomButton type="button" variant="danger" onClick={() => onEliminarProyecto(p.id, p.nombreProyecto)}>
-                          Eliminar
+                          ❌ Eliminar
                         </CustomButton>
                       </div>
                     </td>

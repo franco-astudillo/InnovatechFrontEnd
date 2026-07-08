@@ -19,9 +19,9 @@ const MetricasView = () => {
   return (
     <div style={{ padding: '10px', maxWidth: '1200px', margin: '0 auto', fontFamily: 'sans-serif' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-        <h2>Dashboard de Métricas e Indicadores</h2>
+        <h2 style={{color:'#121212'}}>Dashboard de Métricas e Indicadores</h2>
         <CustomButton onClick={refreshMetricas} disabled={loading}>
-          {loading ? 'Actualizando...' : 'Actualizar Datos'}
+          {loading ? 'Actualizando...' : '🔁 Actualizar Datos'}
         </CustomButton>
       </div>
 

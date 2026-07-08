@@ -23,9 +23,9 @@ const ResumenRrhhView = () => {
     <div style={{ padding: '10px', maxWidth: '1200px', margin: '0 auto', fontFamily: 'sans-serif' }}>
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-        <h2>Resumen del Personal (KPI de Recursos)</h2>
+        <h2 style={{color:'#121212'}}>Resumen del Personal (KPI de Recursos)</h2>
         <CustomButton onClick={refreshKpis} disabled={loading}>
-          {loading ? 'Actualizando...' : 'Actualizar Datos'}
+          {loading ? 'Actualizando...' : '🔁 Actualizar Datos'}
         </CustomButton>
       </div>
 

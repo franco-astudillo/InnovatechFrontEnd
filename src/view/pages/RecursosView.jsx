@@ -165,7 +165,7 @@ const RecursosView = () => {
 
   return (
     <div style={globalStyles.pageContainer}>
-      <h2>Dashboard de Recursos Humanos</h2>
+      <h2 style={{color:'#121212'}}>Dashboard de Recursos Humanos</h2>
 
       <div style={globalStyles.dashboardGrid}>
         <CustomCard>
@@ -199,7 +199,7 @@ const RecursosView = () => {
               />
               {errorCat && <span style={globalStyles.errorText}>{errorCat}</span>}
               </div>
-              <CustomButton type="submit" style={{ height: 'fit-content' }}>Crear</CustomButton>
+              <CustomButton type="submit" style={{ height: 'fit-content' }}>➕ Crear</CustomButton>
               </form>
           <ul style={globalStyles.list}>
             {categorias.length === 0 ? (
@@ -207,7 +207,7 @@ const RecursosView = () => {
             ) : categorias.map(c => (
               <li key={c.id} style={globalStyles.listItem}>
                 <span>{c.categoria}</span>
-                <CustomButton variant="danger" onClick={() => eliminarCategoria(c.id)}>Eliminar</CustomButton>
+                <CustomButton variant="danger" onClick={() => eliminarCategoria(c.id)}>🗑️ Eliminar</CustomButton>
               </li>
             ))}
           </ul>
@@ -226,7 +226,7 @@ const RecursosView = () => {
               />
               {errorCar && <span style={globalStyles.errorText}>{errorCar}</span>}
               </div>
-              <CustomButton type="submit" style={{ height: 'fit-content' }}>Crear</CustomButton>
+              <CustomButton type="submit" style={{ height: 'fit-content' }}>➕ Crear</CustomButton>
               </form>
           <ul style={globalStyles.list}>
             {cargos.length === 0 ? (
@@ -234,7 +234,7 @@ const RecursosView = () => {
             ) : cargos.map(c => (
               <li key={c.id} style={globalStyles.listItem}>
                 <span>{c.nombreCargo}</span>
-                <CustomButton variant="danger" onClick={() => eliminarCargo(c.id)}>Eliminar</CustomButton>
+                <CustomButton variant="danger" onClick={() => eliminarCargo(c.id)}>🗑️ Eliminar</CustomButton>
               </li>
             ))}
           </ul>
@@ -267,8 +267,8 @@ const RecursosView = () => {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #ddd', paddingBottom: '8px', marginBottom: '10px' }}>
                 <h4 style={{ margin: 0 }}>Ficha del Trabajador (ID: {usuarioEncontrado.id})</h4>
                 <div style={{ display: 'flex', gap: '8px' }}>
-                  <CustomButton variant="edit" onClick={() => iniciarEdicion(usuarioEncontrado)}>Editar</CustomButton>
-                  <CustomButton variant="danger" onClick={() => onEliminarTrabajador(usuarioEncontrado.id, usuarioEncontrado.nombre)}>Eliminar</CustomButton>
+                  <CustomButton variant="edit" onClick={() => iniciarEdicion(usuarioEncontrado)}>⚙️ Editar</CustomButton>
+                  <CustomButton variant="danger" onClick={() => onEliminarTrabajador(usuarioEncontrado.id, usuarioEncontrado.nombre)}>🗑️ Eliminar</CustomButton>
                 </div>
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '8px' }}>
@@ -291,7 +291,7 @@ const RecursosView = () => {
             <div style={globalStyles.alertWarning}>
               <strong>Editar trabajador:</strong> Solo se pueden modificar el nombre, sueldo, cargo y categoría.
               <CustomButton onClick={cancelarEdicion} style={{ ...globalStyles.btnSmall, marginLeft: '15px' }}>
-                Cancelar Edición
+                ❌ Cancelar Edición
               </CustomButton>
             </div>
           )}
@@ -357,7 +357,7 @@ const RecursosView = () => {
 
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', marginTop: '10px' }}>
               <CustomButton type="submit" style={{ padding: '10px 20px' }} disabled={loading}>
-                {loading ? 'Procesando...' : (modoEdicion !== null ? 'Guardar Cambios' : 'Crear Cuenta y Ficha')}
+                {loading ? 'Procesando...' : (modoEdicion !== null ? 'Guardar Cambios' : '💾 Crear Cuenta y Ficha')}
               </CustomButton>
             </div>
           </form>
@@ -395,8 +395,8 @@ const RecursosView = () => {
                       <td style={globalStyles.td}>${u.sueldo?.toLocaleString() || '0'}</td>
                       <td style={{ ...globalStyles.td, textAlign: 'center' }}>
                         <div style={{ display: 'flex', gap: '6px', justifyContent: 'center' }}>
-                          <CustomButton variant="edit" onClick={() => iniciarEdicion(u)}>Editar</CustomButton>
-                          <CustomButton variant="danger" onClick={() => onEliminarTrabajador(u.id, u.nombre)}>Eliminar</CustomButton>
+                          <CustomButton variant="edit" onClick={() => iniciarEdicion(u)}>⚙️ Editar</CustomButton>
+                          <CustomButton variant="danger" onClick={() => onEliminarTrabajador(u.id, u.nombre)}>🗑️ Eliminar</CustomButton>
                         </div>
                       </td>
                     </tr>
