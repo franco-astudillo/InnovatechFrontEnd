@@ -1,7 +1,12 @@
 import React, { useMemo } from 'react';
 import { useMetricasViewModel } from '../../viewmodels/useMetricasViewmodel';
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from 'recharts';
-import { colors, globalStyles } from '../../components/theme';
+import { colors, globalStyles, typography } from '../../components/theme';
+
+import CustomCard from '../../components/CustomCard';
+import CustomButton from '../../components/CustomButton';
+
+
 
 const MonitoreoView = () => {
   const { proyectos, metricas, loading } = useMetricasViewModel();
@@ -73,48 +78,48 @@ const MonitoreoView = () => {
 
   return (
     <div style={{ ...globalStyles.section, border: 'none' }}>
-      
-      <h1 style={{ color: colors.text, fontSize: '28px', margin: '0 0 5px 0' }}>
+
+      <h1 style={{ color: colors.text, fontSize: typography.sizes.huge, margin: '0 0 5px 0' }}>
         Monitoreo de Producción
       </h1>
-      <p style={{ color: colors.text, opacity: 0.8, margin: '0 0 25px 0', fontSize: '14px' }}>
+      <p style={{ color: colors.text, opacity: 0.8, margin: '0 0 25px 0', fontSize: typography.sizes.base }}>
         Resumen en tiempo real del estado de los proyectos
       </p>
 
       {/* SECCIÓN 1: Tarjetas KPI */}
       <div style={layoutStyles.kpiGrid}>
-        <div style={{ ...globalStyles.card, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <h3 style={{ color: colors.text, fontSize: '13px', textTransform: 'uppercase', margin: '0 0 10px 0' }}>
+        <CustomCard style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <h3 style={{ color: colors.text, fontSize: typography.sizes.md, textTransform: 'uppercase', margin: '0 0 10px 0' }}>
             Proyectos Activos
           </h3>
-          <p style={{ color: colors.text, fontSize: '32px', fontWeight: 'bold', margin: 0 }}>
+          <p style={{ color: colors.text, fontSize: typography.sizes.giant, fontWeight: 'bold', margin: 0 }}>
             {proyectosActivos.length}
           </p>
-        </div>
-        
-        <div style={{ ...globalStyles.card, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        </CustomCard>
+
+        <CustomCard style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <h3 style={{ color: colors.text, fontSize: '13px', textTransform: 'uppercase', margin: '0 0 10px 0' }}>
             Progreso Global
           </h3>
           <p style={{ color: colors.primary, fontSize: '32px', fontWeight: 'bold', margin: 0 }}>
             {progresoGlobal}%
           </p>
-        </div>
-        
-        <div style={{ ...globalStyles.card, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        </CustomCard>
+
+        <CustomCard style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <h3 style={{ color: colors.text, fontSize: '13px', textTransform: 'uppercase', margin: '0 0 10px 0' }}>
             Tareas Completadas
           </h3>
           <p style={{ color: colors.text, fontSize: '32px', fontWeight: 'bold', margin: 0 }}>
             {tareasCompletadasGlobal} / {totalTareasGlobal}
           </p>
-        </div>
+        </CustomCard>
       </div>
 
       {/* SECCIÓN 2: Panel Principal con el Gráfico Circular */}
       <div style={layoutStyles.mainDashboard}>
         
-        <div style={{ ...globalStyles.card, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <CustomCard style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
           <h2 style={{ color: colors.text, fontSize: '16px', margin: '0 0 20px 0', width: '100%', textAlign: 'left', fontWeight: '600' }}>
             Estado General de Producción
           </h2>
@@ -129,7 +134,7 @@ const MonitoreoView = () => {
                   outerRadius={110}
                   paddingAngle={2}
                   dataKey="value"
-                  stroke={colors.border} 
+                  stroke={colors.border}
                 >
                   {dataGrafico.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
@@ -140,10 +145,10 @@ const MonitoreoView = () => {
               </PieChart>
             </ResponsiveContainer>
           </div>
-        </div>
+        </CustomCard>
 
         {/* SECCIÓN 3: Desglose por Proyecto */}
-        <div style={{ ...globalStyles.card }}>
+        <CustomCard>
           <h2 style={{ color: colors.text, fontSize: '16px', margin: '0 0 20px 0', fontWeight: '600' }}>
             Desglose por Proyecto
           </h2>
@@ -159,25 +164,25 @@ const MonitoreoView = () => {
                   </span>
                 </div>
                 {/* Barra de progreso */}
-                <div style={{ 
-                  width: '100%', 
-                  height: '12px', 
-                  backgroundColor: colors.primaryBg, 
-                  border: `1px solid ${colors.border}` 
+                <div style={{
+                  width: '100%',
+                  height: '12px',
+                  backgroundColor: colors.primaryBg,
+                  border: `1px solid ${colors.border}`
                 }}>
-                  <div 
-                    style={{ 
-                      height: '100%', 
+                  <div
+                    style={{
+                      height: '100%',
                       width: `${proyecto.progreso > 100 ? 100 : proyecto.progreso}%`,
-                      backgroundColor: colors.primary, 
+                      backgroundColor: colors.primary,
                       transition: 'width 0.5s ease-in-out'
-                    }} 
+                    }}
                   />
                 </div>
               </div>
             ))}
           </div>
-        </div>
+        </CustomCard>
 
       </div>
     </div>

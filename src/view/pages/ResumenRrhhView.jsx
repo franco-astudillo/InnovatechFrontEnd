@@ -2,140 +2,192 @@ import React, { useState } from 'react';
 import { useResumenRrhhViewModel } from '../../viewmodels/useResumenRrhhViewModel';
 // Importamos el ViewModel de recursos solo para traer la lista de trabajadores
 import { useRecursosViewModel } from '../../viewmodels/useRecursosViewModel';
+import CollapsibleCard from '../../components/CollapsibleCard';
+import CustomCard from '../../components/CustomCard';
+import CustomButton from '../../components/CustomButton';
+import { globalStyles, colors } from '../../components/theme';
 
 const ResumenRrhhView = () => {
+
   const { kpis, loading, refreshKpis } = useResumenRrhhViewModel();
   const { usuarios } = useRecursosViewModel(); // Traemos la lista de usuarios
 
-  // Estado para controlar si la lista está abierta o colapsada
-  const [isOpenListado, setIsOpenListado] = useState(true);
+  // Estados para controlar si las listas están abiertas o colapsadas
+  const [isOpenOnline, setIsOpenOnline] = useState(true);
+  const [isOpenOffline, setIsOpenOffline] = useState(false);
+
+  const usuariosOnline = usuarios?.filter(u => u.activo);
+  const usuariosOffline = usuarios?.filter(u => !u.activo);
 
   return (
     <div style={{ padding: '10px', maxWidth: '1200px', margin: '0 auto', fontFamily: 'sans-serif' }}>
+
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-        <h2>Resumen del Personal (KPI de Recursos)</h2>
-        <button onClick={refreshKpis} style={btnStyle} disabled={loading}>
-          {loading ? 'Actualizando...' : 'Actualizar Datos'}
-        </button>
+        <h2 style={{color:'#121212'}}>Resumen del Personal (KPI de Recursos)</h2>
+        <CustomButton onClick={refreshKpis} disabled={loading}>
+          {loading ? 'Actualizando...' : '🔁 Actualizar Datos'}
+        </CustomButton>
       </div>
 
       {/* Tarjetas Informativas Generales */}
       <div style={{ display: 'flex', gap: '20px', marginBottom: '25px', flexWrap: 'wrap' }}>
-        <div style={cardStyle}>
+        <CustomCard>
           <h4 style={{ margin: '0 0 10px 0' }}>Colaboradores Activos</h4>
           <p style={{ fontSize: '24px', fontWeight: 'bold', margin: '0' }}>{loading ? '...' : kpis.totalPersonal}</p>
-        </div>
-        <div style={cardStyle}>
+        </CustomCard>
+        <CustomCard>
           <h4 style={{ margin: '0 0 10px 0' }}>Cargos Registrados</h4>
           <p style={{ fontSize: '24px', fontWeight: 'bold', margin: '0' }}>{loading ? '...' : kpis.totalCargos}</p>
-        </div>
-        <div style={cardStyle}>
+        </CustomCard>
+        <CustomCard>
           <h4 style={{ margin: '0 0 10px 0' }}>Categorías (Roles)</h4>
           <p style={{ fontSize: '24px', fontWeight: 'bold', margin: '0' }}>{loading ? '...' : kpis.totalCategorias}</p>
-        </div>
-        <div style={cardStyle}>
+        </CustomCard>
+        <CustomCard>
           <h4 style={{ margin: '0 0 10px 0' }}>Sueldo Promedio</h4>
           <p style={{ fontSize: '24px', fontWeight: 'bold', margin: '0' }}>{loading ? '...' : `$${kpis.sueldoPromedio.toLocaleString()}`}</p>
-        </div>
+        </CustomCard>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(450px, 1fr))', gap: '20px', marginBottom: '20px' }}>
-        
+
         {/* Distribución por Cargo */}
-        <div style={sectionStyle}>
+        <CustomCard>
           <h3>Distribución por Cargos</h3>
-          <table style={tableStyle}>
+          <table style={globalStyles.table}>
             <thead>
               <tr>
-                <th style={thStyle}>Cargo</th>
-                <th style={thStyle}>Cantidad de Trabajadores</th>
+                <th style={globalStyles.th}>Cargo</th>
+                <th style={globalStyles.th}>Cantidad de Trabajadores</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
-                <tr><td colSpan="2" style={{ ...tdStyle, textAlign: 'center' }}>Cargando datos...</td></tr>
+                <tr><td colSpan="2" style={{ ...globalStyles.td, textAlign: 'center' }}>Cargando datos...</td></tr>
               ) : kpis.distribucionCargos.length === 0 ? (
-                <tr><td colSpan="2" style={{ ...tdStyle, textAlign: 'center', fontStyle: 'italic' }}>No hay información de cargos.</td></tr>
+                <tr><td colSpan="2" style={{ ...globalStyles.td, textAlign: 'center', fontStyle: 'italic' }}>No hay información de cargos.</td></tr>
               ) : (
                 kpis.distribucionCargos.map((cargo, index) => (
                   <tr key={index}>
-                    <td style={tdStyle}>{cargo.nombreCargo}</td>
-                    <td style={tdStyle}>{cargo.cantidad} {cargo.cantidad === 1 ? 'Trabajador' : 'Trabajadores'}</td>
+                    <td style={globalStyles.td}>{cargo.nombreCargo}</td>
+                    <td style={globalStyles.td}>{cargo.cantidad} {cargo.cantidad === 1 ? 'Trabajador' : 'Trabajadores'}</td>
                   </tr>
                 ))
               )}
             </tbody>
           </table>
-        </div>
+
+        </CustomCard>
 
         {/* Distribución por Categoría */}
-        <div style={sectionStyle}>
+        <CustomCard>
           <h3>Distribución por Categorías / Permisos</h3>
-          <table style={tableStyle}>
+          <table style={globalStyles.table}>
             <thead>
               <tr>
-                <th style={thStyle}>Categoría</th>
-                <th style={thStyle}>Cantidad de Trabajadores</th>
+                <th style={globalStyles.th}>Categoría</th>
+                <th style={globalStyles.th}>Cantidad de Trabajadores</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
-                <tr><td colSpan="2" style={{ ...tdStyle, textAlign: 'center' }}>Cargando datos...</td></tr>
+                <tr><td colSpan="2" style={{ ...globalStyles.td, textAlign: 'center' }}>Cargando datos...</td></tr>
               ) : kpis.distribucionCategorias.length === 0 ? (
-                <tr><td colSpan="2" style={{ ...tdStyle, textAlign: 'center', fontStyle: 'italic' }}>No hay información de categorías.</td></tr>
+                <tr><td colSpan="2" style={{ ...globalStyles.td, textAlign: 'center', fontStyle: 'italic' }}>No hay información de categorías.</td></tr>
               ) : (
                 kpis.distribucionCategorias.map((cat, index) => (
                   <tr key={index}>
-                    <td style={tdStyle}><strong>{cat.categoria}</strong></td>
-                    <td style={tdStyle}>{cat.cantidad} {cat.cantidad === 1 ? 'Trabajador' : 'Trabajadores'}</td>
+                    <td style={globalStyles.td}><strong>{cat.categoria}</strong></td>
+                    <td style={globalStyles.td}>{cat.cantidad} {cat.cantidad === 1 ? 'Trabajador' : 'Trabajadores'}</td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+
+        </CustomCard>
+      </div>
+
+      {/* Listado de Trabajadores Separados por Estado */}
+      <CollapsibleCard title="Trabajadores en Línea" isOpen={isOpenOnline} setIsOpen={setIsOpenOnline}>
+        {usuariosOnline && usuariosOnline.length > 0 && (
+          <p style={{ margin: '0 0 10px 0', fontSize: '0.9rem', color: '#555' }}>
+            Total en línea: <strong>{usuariosOnline.length}</strong>
+          </p>
+        )}
+        <div style={{ overflowX: 'auto' }}>
+          <table style={globalStyles.table}>
+            <thead>
+              <tr>
+                <th style={globalStyles.th}>Nombre</th>
+                <th style={globalStyles.th}>Email</th>
+                <th style={globalStyles.th}>Cargo</th>
+                <th style={globalStyles.th}>Categoría</th>
+                <th style={globalStyles.th}>Sueldo</th>
+                <th style={globalStyles.th}>Actividad</th>
+              </tr>
+            </thead>
+            <tbody>
+              {!usuariosOnline || usuariosOnline.length === 0 ? (
+                <tr>
+                  <td colSpan="6" style={{ ...globalStyles.td, textAlign: 'center', fontStyle: 'italic' }}>
+                    {loading ? 'Cargando trabajadores...' : 'No hay trabajadores en línea.'}
+                  </td>
+                </tr>
+              ) : (
+                usuariosOnline.map(u => (
+                  <tr key={u.id}>
+                    <td style={globalStyles.td}>{u.nombre}</td>
+                    <td style={globalStyles.td}>{u.email}</td>
+                    <td style={globalStyles.td}>{u.cargo?.nombreCargo || 'N/A'}</td>
+                    <td style={globalStyles.td}>{u.categoria?.categoria || 'N/A'}</td>
+                    <td style={globalStyles.td}>${u.sueldo?.toLocaleString() || '0'}</td>
+                    <td style={globalStyles.td}>
+                      <span style={{ color: 'green', fontWeight: 'bold' }}>En Línea</span>
+                    </td>
                   </tr>
                 ))
               )}
             </tbody>
           </table>
         </div>
-      </div>
+      </CollapsibleCard>
 
-      {/* Listado de Trabajadores (Solo vista) */}
-      <CollapsibleCard title="Listado de Trabajadores" isOpen={isOpenListado} setIsOpen={setIsOpenListado}>
-        {usuarios && usuarios.length > 0 && (
+      <CollapsibleCard title="Trabajadores Desconectados" isOpen={isOpenOffline} setIsOpen={setIsOpenOffline}>
+        {usuariosOffline && usuariosOffline.length > 0 && (
           <p style={{ margin: '0 0 10px 0', fontSize: '0.9rem', color: '#555' }}>
-            Total: <strong>{usuarios.length}</strong> trabajador(es) registrado(s).
+            Total desconectados: <strong>{usuariosOffline.length}</strong>
           </p>
         )}
         <div style={{ overflowX: 'auto' }}>
-          <table style={tableStyle}>
+          <table style={globalStyles.table}>
             <thead>
               <tr>
-                <th style={thStyle}>Nombre</th>
-                <th style={thStyle}>Email</th>
-                <th style={thStyle}>Cargo</th>
-                <th style={thStyle}>Categoría</th>
-                <th style={thStyle}>Sueldo</th>
-                <th style={thStyle}>Estado</th>
+                <th style={globalStyles.th}>Nombre</th>
+                <th style={globalStyles.th}>Email</th>
+                <th style={globalStyles.th}>Cargo</th>
+                <th style={globalStyles.th}>Categoría</th>
+                <th style={globalStyles.th}>Sueldo</th>
+                <th style={globalStyles.th}>Actividad</th>
               </tr>
             </thead>
             <tbody>
-              {!usuarios || usuarios.length === 0 ? (
+              {!usuariosOffline || usuariosOffline.length === 0 ? (
                 <tr>
-                  <td colSpan="6" style={{ ...tdStyle, textAlign: 'center', fontStyle: 'italic' }}>
-                    {loading ? 'Cargando trabajadores...' : 'No hay trabajadores registrados.'}
+                  <td colSpan="6" style={{ ...globalStyles.td, textAlign: 'center', fontStyle: 'italic' }}>
+                    {loading ? 'Cargando trabajadores...' : 'No hay trabajadores desconectados.'}
                   </td>
                 </tr>
               ) : (
-                usuarios.map(u => (
+                usuariosOffline.map(u => (
                   <tr key={u.id}>
-                    <td style={tdStyle}>{u.nombre}</td>
-                    <td style={tdStyle}>{u.email}</td>
-                    <td style={tdStyle}>{u.cargo?.nombreCargo || 'N/A'}</td>
-                    <td style={tdStyle}>{u.categoria?.categoria || 'N/A'}</td>
-                    <td style={tdStyle}>${u.sueldo?.toLocaleString() || '0'}</td>
-                    <td style={tdStyle}>
-                      {u.activo ? (
-                        <span style={{ color: 'green', fontWeight: 'bold' }}>Activo</span>
-                      ) : (
-                        <span style={{ color: 'red', fontWeight: 'bold' }}>Inactivo</span>
-                      )}
+                    <td style={globalStyles.td}>{u.nombre}</td>
+                    <td style={globalStyles.td}>{u.email}</td>
+                    <td style={globalStyles.td}>{u.cargo?.nombreCargo || 'N/A'}</td>
+                    <td style={globalStyles.td}>{u.categoria?.categoria || 'N/A'}</td>
+                    <td style={globalStyles.td}>${u.sueldo?.toLocaleString() || '0'}</td>
+                    <td style={globalStyles.td}>
+                      <span style={{ color: 'red', fontWeight: 'bold' }}>Desconectado</span>
                     </td>
                   </tr>
                 ))
@@ -149,32 +201,5 @@ const ResumenRrhhView = () => {
   );
 };
 
-// Estilos Básicos
-const cardStyle = { padding: '20px', border: '1px solid black', flex: '1 1 200px', backgroundColor: '#f0f0f0' };
-const sectionStyle = { padding: '20px', border: '1px solid black', backgroundColor: '#f9f9f9' };
-const tableStyle = { width: '100%', borderCollapse: 'collapse', border: '1px solid black', marginTop: '10px' };
-const thStyle = { padding: '8px', border: '1px solid black', backgroundColor: '#e0e0e0', textAlign: 'left' };
-const tdStyle = { padding: '8px', border: '1px solid black' };
-const btnStyle = { padding: '8px 12px', cursor: 'pointer', border: '1px solid black', backgroundColor: '#e0e0e0', color: 'black', fontWeight: '500' };
-
-// Componente Tarjeta Colapsable
-const CollapsibleCard = ({ title, children, isOpen, setIsOpen }) => {
-  return (
-    <div style={sectionStyle}>
-      <div 
-        onClick={() => setIsOpen(!isOpen)} 
-        style={{ 
-          display: 'flex', justifyContent: 'space-between', alignItems: 'center', 
-          cursor: 'pointer', borderBottom: isOpen ? '1px solid black' : 'none',
-          paddingBottom: isOpen ? '10px' : '0px', userSelect: 'none'
-        }}
-      >
-        <h3 style={{ margin: 0 }}>{title}</h3>
-        <span style={{ fontSize: '14px', fontWeight: 'bold' }}>{isOpen ? '▲ Contraer' : '▼ Expandir'}</span>
-      </div>
-      {isOpen && ( <div style={{ marginTop: '15px' }}>{children}</div> )}
-    </div>
-  );
-};
-
 export default ResumenRrhhView;
+

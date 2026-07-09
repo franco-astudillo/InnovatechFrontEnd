@@ -1,17 +1,19 @@
 import React, { useState } from 'react';
 import { useTableroViewModel } from '../../viewmodels/useTableroViewModel';
 import CollapsibleCard from '../../components/CollapsibleCard';
+import CustomCard from '../../components/CustomCard';
+import CustomButton from '../../components/CustomButton';
 import { globalStyles, colors } from '../../components/theme';
 
 const TableroTrabajoView = () => {
-  const { 
-    tareas, proyectosList, usuariosList, loading, error, 
+  const {
+    tareas, proyectosList, usuariosList, loading, error,
     cargarTablero, agregarTareaYAsignar, cambiarProgreso, eliminarTarea,
-    registrarHoras, registrarInforme, cambiarResponsable 
+    registrarHoras, registrarInforme, cambiarResponsable
   } = useTableroViewModel();
 
   const [isOpenForm, setIsOpenForm] = useState(true);
-  
+
   const [modalOperativo, setModalOperativo] = useState({ isOpen: false, tarea: null, horas: '', informeUrl: '' });
   const [modalReasignar, setModalReasignar] = useState({ isOpen: false, tarea: null, usuarioId: '' });
 
@@ -40,7 +42,7 @@ const TableroTrabajoView = () => {
   const completadas = tareas.filter(t => t.progreso === 'Completado' && t.estado);
 
   const renderKanbanCard = (tarea) => (
-    <div key={tarea.id} style={{ backgroundColor: 'white', border: '1px solid #e5e7eb', borderRadius: '4px', padding: '12px', marginBottom: '10px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)' }}>
+    <CustomCard key={tarea.id} style={{ marginBottom: '10px' }}>
       <h5 style={{ margin: '0 0 5px 0', fontSize: '15px' }}>{tarea.nombreTareas}</h5>
       <p style={{ margin: '0 0 10px 0', fontSize: '12px', color: '#6b7280' }}>
         <strong>Proyecto:</strong> {tarea.nombreProyectoAsociado}
@@ -48,7 +50,7 @@ const TableroTrabajoView = () => {
       {tarea.descripcionTareas && (
         <p style={{ margin: '0 0 10px 0', fontSize: '13px', fontStyle: 'italic' }}>{tarea.descripcionTareas}</p>
       )}
-      
+
       {/* SECCIÓN DEL COLABORADOR CON BOTÓN DE REASIGNAR */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
@@ -57,19 +59,19 @@ const TableroTrabajoView = () => {
           </div>
           <span style={{ fontSize: '12px', fontWeight: 'bold', color: '#374151' }}>{tarea.nombreResponsable}</span>
         </div>
-        
-        <button 
-          type="button" 
+
+        <CustomButton
+          type="button"
           onClick={() => setModalReasignar({ isOpen: true, tarea: tarea, usuarioId: tarea.uidResponsable || '' })}
-          style={{ padding: '4px 8px', fontSize: '11px', backgroundColor: '#f3f4f6', color: '#374151', border: '1px solid #d1d5db', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
+          style={{ padding: '4px 8px', fontSize: '11px' }}
         >
-          Reasignar
-        </button>
+        🔃 Reasignar
+        </CustomButton>
       </div>
 
       <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
-        <select 
-          value={tarea.progreso} 
+        <select
+          value={tarea.progreso}
           onChange={(e) => cambiarProgreso(tarea, e.target.value)}
           style={{ ...globalStyles.input, padding: '4px', fontSize: '12px', flex: 1, minWidth: '110px' }}
         >
@@ -77,30 +79,35 @@ const TableroTrabajoView = () => {
           <option value="En Proceso">En Proceso</option>
           <option value="Completado">Completado</option>
         </select>
-        
-        <button 
-          type="button" 
-          onClick={() => setModalOperativo({ isOpen: true, tarea: tarea, horas: '', informeUrl: '' })}
-          style={{ padding: '4px 8px', fontSize: '11px', backgroundColor: '#f3f4f6', color: '#374151', border: '1px solid #d1d5db', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}
-        >
-          Registro
-        </button>
 
-        <button type="button" onClick={() => onEliminar(tarea.id, tarea.nombreTareas)} style={{ ...globalStyles.btnDanger, padding: '4px 8px', fontSize: '11px' }}>
-          Borrar Tarea
-        </button>
+        <CustomButton
+          type="button"
+          onClick={() => setModalOperativo({ isOpen: true, tarea: tarea, horas: '', informeUrl: '' })}
+          style={{ padding: '4px 8px', fontSize: '11px' }}
+        >
+        📋 Registro
+        </CustomButton>
+
+        <CustomButton 
+          type="button" 
+          variant="danger" 
+          onClick={() => onEliminar(tarea.id, tarea.nombreTareas)} 
+          style={{ padding: '4px 8px', fontSize: '11px' }}
+        >
+        ❌ Borrar Tarea
+        </CustomButton>
       </div>
-    </div>
+    </CustomCard>
   );
 
   return (
     <div style={{ padding: '10px', maxWidth: '1300px', margin: '0 auto', fontFamily: 'sans-serif' }}>
-      <h2>Tablero Kanban de Operaciones</h2>
+      <h2 style={{color:'#121212'}}>Tablero Kanban de Operaciones</h2>
       {error && <div style={globalStyles.alertDanger}>{error}</div>}
 
       <div style={{ marginBottom: '20px' }}>
         <CollapsibleCard title="Registrar y Asignar Nueva Tarea" isOpen={isOpenForm} setIsOpen={setIsOpenForm}>
-          <form onSubmit={handleSubmit} style={globalStyles.formGrid}>
+          <form onSubmit={handleSubmit} style={globalStyles.formGrid} autoComplete="off">
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
               <label style={globalStyles.label}>Nombre de Tarea *</label>
               <input name="nombreTareas" placeholder="Ej: Migración de Base de Datos" value={formData.nombreTareas} onChange={handleInput} style={globalStyles.input} required />
@@ -121,7 +128,7 @@ const TableroTrabajoView = () => {
                 {usuariosList.map(u => {
                    const valorSeguro = u.uidFirebase ? String(u.uidFirebase) : String(u.id);
                    return <option key={u.id} value={valorSeguro}>{u.nombre} {u.cargo?.nombreCargo ? `— ${u.cargo.nombreCargo}` : ''}</option>;
-                })}
+                 })}
               </select>
             </div>
 
@@ -131,55 +138,55 @@ const TableroTrabajoView = () => {
             </div>
 
             <div style={{ gridColumn: '1 / -1', marginTop: '10px' }}>
-              <button type="submit" style={globalStyles.btn} disabled={loading}>
+              <CustomButton type="submit" disabled={loading}>
                 {loading ? 'Procesando...' : 'Registrar y Asignar Tarea'}
-              </button>
+              </CustomButton>
             </div>
           </form>
         </CollapsibleCard>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px', alignItems: 'start' }}>
-        <div style={{ backgroundColor: '#f3f4f6', padding: '15px', borderRadius: '6px', borderTop: '4px solid #9ca3af' }}>
+        <CustomCard style={{ backgroundColor: '#f3f4f6', borderTop: '4px solid #9ca3af' }}>
           <h3 style={{ margin: '0 0 15px 0', fontSize: '16px', color: '#4b5563', display: 'flex', justifyContent: 'space-between' }}>
             PENDIENTE <span style={{ backgroundColor: '#d1d5db', padding: '2px 8px', borderRadius: '10px', fontSize: '12px' }}>{pendientes.length}</span>
           </h3>
           {loading && pendientes.length === 0 ? <p style={{ fontSize: '13px', color: '#6b7280' }}>Cargando...</p> : pendientes.map(renderKanbanCard)}
           {!loading && pendientes.length === 0 && <p style={{ fontSize: '13px', color: '#6b7280', fontStyle: 'italic' }}>No hay tareas pendientes.</p>}
-        </div>
+        </CustomCard>
 
-        <div style={{ backgroundColor: '#eff6ff', padding: '15px', borderRadius: '6px', borderTop: '4px solid #3b82f6' }}>
+        <CustomCard style={{ backgroundColor: '#eff6ff', borderTop: '4px solid #3b82f6' }}>
           <h3 style={{ margin: '0 0 15px 0', fontSize: '16px', color: '#1d4ed8', display: 'flex', justifyContent: 'space-between' }}>
             EN PROCESO <span style={{ backgroundColor: '#bfdbfe', padding: '2px 8px', borderRadius: '10px', fontSize: '12px' }}>{enProceso.length}</span>
           </h3>
           {loading && enProceso.length === 0 ? <p style={{ fontSize: '13px', color: '#6b7280' }}>Cargando...</p> : enProceso.map(renderKanbanCard)}
           {!loading && enProceso.length === 0 && <p style={{ fontSize: '13px', color: '#6b7280', fontStyle: 'italic' }}>No hay tareas en proceso.</p>}
-        </div>
+        </CustomCard>
 
-        <div style={{ backgroundColor: '#f0fdf4', padding: '15px', borderRadius: '6px', borderTop: '4px solid #22c55e' }}>
+        <CustomCard style={{ backgroundColor: '#f0fdf4', borderTop: '4px solid #22c55e' }}>
           <h3 style={{ margin: '0 0 15px 0', fontSize: '16px', color: '#15803d', display: 'flex', justifyContent: 'space-between' }}>
             COMPLETADO <span style={{ backgroundColor: '#bbf7d0', padding: '2px 8px', borderRadius: '10px', fontSize: '12px' }}>{completadas.length}</span>
           </h3>
           {loading && completadas.length === 0 ? <p style={{ fontSize: '13px', color: '#6b7280' }}>Cargando...</p> : completadas.map(renderKanbanCard)}
           {!loading && completadas.length === 0 && <p style={{ fontSize: '13px', color: '#6b7280', fontStyle: 'italic' }}>No hay tareas completadas.</p>}
-        </div>
+        </CustomCard>
       </div>
 
       {/* MODAL UNIFICADO: HORAS E INFORMES */}
       {modalOperativo.isOpen && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 }}>
-          <div style={{ backgroundColor: 'white', padding: '20px', borderRadius: '8px', width: '380px', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}>
+          <CustomCard style={{ padding: '20px', width: '380px' }}>
             <h3 style={{ margin: '0 0 10px 0', fontSize: '18px', color: '#111827' }}>Registro Operativo</h3>
             <p style={{ margin: '0 0 15px 0', fontSize: '13px', color: '#4b5563' }}>
               Tarea: <strong>{modalOperativo.tarea?.nombreTareas}</strong>
             </p>
-            
+
             <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', marginBottom: '15px' }}>
               <label style={{...globalStyles.label, display: 'flex', alignItems: 'center', gap: '5px'}}>
                 Tiempo invertido (Horas)
               </label>
-              <input 
-                type="number" step="0.1" min="0.1" placeholder="Ejemplo: 2.5" 
+              <input
+                type="number" step="0.1" min="0.1" placeholder="Ejemplo: 2.5"
                 value={modalOperativo.horas}
                 onChange={(e) => setModalOperativo({...modalOperativo, horas: e.target.value})}
                 style={globalStyles.input}
@@ -190,8 +197,8 @@ const TableroTrabajoView = () => {
               <label style={{...globalStyles.label, display: 'flex', alignItems: 'center', gap: '5px'}}>
                 Enlace del Informe (Opcional)
               </label>
-              <input 
-                type="url" placeholder="Ej: https://drive.google.com/..." 
+              <input
+                type="url" placeholder="Ej: https://drive.google.com/..."
                 value={modalOperativo.informeUrl}
                 onChange={(e) => setModalOperativo({...modalOperativo, informeUrl: e.target.value})}
                 style={globalStyles.input}
@@ -199,30 +206,29 @@ const TableroTrabajoView = () => {
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
-              <button 
+              <CustomButton
                 type="button"
                 onClick={() => setModalOperativo({ isOpen: false, tarea: null, horas: '', informeUrl: '' })}
-                style={{ padding: '6px 12px', border: '1px solid #9ca3af', borderRadius: '4px', backgroundColor: '#f3f4f6', color: '#1f2937', cursor: 'pointer', fontSize: '13px', fontWeight: 'bold' }}
               >
                 Cerrar
-              </button>
-              <button 
+              </CustomButton>
+              <CustomButton
                 type="button"
                 onClick={async () => {
                   if (!modalOperativo.tarea?.uidResponsable) return alert("La tarea debe tener un colaborador asignado.");
-                  
+
                   const tieneHoras = modalOperativo.horas && modalOperativo.horas > 0;
                   const tieneInforme = modalOperativo.informeUrl && modalOperativo.informeUrl.trim() !== '';
-                  
+
                   if (!tieneHoras && !tieneInforme) return alert("Debes ingresar las horas trabajadas o un enlace de informe para guardar.");
 
                   let exito = true;
-                  
+
                   if (tieneHoras) {
                     const resH = await registrarHoras(modalOperativo.tarea.id, modalOperativo.tarea.uidResponsable, modalOperativo.horas);
                     if (!resH.success) exito = false;
                   }
-                  
+
                   if (tieneInforme) {
                     const resI = await registrarInforme(modalOperativo.tarea.id, modalOperativo.tarea.uidResponsable, modalOperativo.informeUrl);
                     if (!resI.success) exito = false;
@@ -235,48 +241,46 @@ const TableroTrabajoView = () => {
                     alert("Ocurrió un error al guardar una parte de tu registro.");
                   }
                 }}
-                style={{ padding: '6px 12px', border: 'none', borderRadius: '4px', backgroundColor: colors.primary, color: 'white', cursor: 'pointer', fontSize: '13px', fontWeight: 'bold' }}
               >
-                Guardar Registro
-              </button>
+              💾 Guardar Registro
+              </CustomButton>
             </div>
-          </div>
+          </CustomCard>
         </div>
       )}
 
       {/* MODAL NUEVO: REASIGNAR COLABORADOR */}
       {modalReasignar.isOpen && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 }}>
-          <div style={{ backgroundColor: 'white', padding: '20px', borderRadius: '8px', width: '320px', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}>
+          <CustomCard style={{ padding: '20px', width: '320px' }}>
             <h3 style={{ margin: '0 0 10px 0', fontSize: '18px', color: '#111827' }}>Reasignar Colaborador</h3>
             <p style={{ margin: '0 0 15px 0', fontSize: '13px', color: '#4b5563' }}>
               Tarea: <strong>{modalReasignar.tarea?.nombreTareas}</strong>
             </p>
-            
+
             <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', marginBottom: '20px' }}>
               <label style={globalStyles.label}>Seleccionar Nuevo Responsable</label>
-              <select 
-                value={modalReasignar.usuarioId} 
-                onChange={(e) => setModalReasignar({...modalReasignar, usuarioId: e.target.value})} 
+              <select
+                value={modalReasignar.usuarioId}
+                onChange={(e) => setModalReasignar({...modalReasignar, usuarioId: e.target.value})}
                 style={globalStyles.input}
               >
                 <option value="">Nadie (Quitar asignación)</option>
                 {usuariosList.map(u => {
                    const valorSeguro = u.uidFirebase ? String(u.uidFirebase) : String(u.id);
                    return <option key={u.id} value={valorSeguro}>{u.nombre}</option>;
-                })}
+                 })}
               </select>
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
-              <button 
+              <CustomButton
                 type="button"
                 onClick={() => setModalReasignar({ isOpen: false, tarea: null, usuarioId: '' })}
-                style={{ padding: '6px 12px', border: '1px solid #9ca3af', borderRadius: '4px', backgroundColor: '#f3f4f6', color: '#1f2937', cursor: 'pointer', fontSize: '13px', fontWeight: 'bold' }}
               >
                 Cancelar
-              </button>
-              <button 
+              </CustomButton>
+              <CustomButton
                 type="button"
                 onClick={async () => {
                   const res = await cambiarResponsable(modalReasignar.tarea.id, modalReasignar.usuarioId);
@@ -287,12 +291,11 @@ const TableroTrabajoView = () => {
                     alert(res.message);
                   }
                 }}
-                style={{ padding: '6px 12px', border: 'none', borderRadius: '4px', backgroundColor: colors.primary, color: 'white', cursor: 'pointer', fontSize: '13px', fontWeight: 'bold' }}
               >
                 Guardar Cambios
-              </button>
+              </CustomButton>
             </div>
-          </div>
+          </CustomCard>
         </div>
       )}
 

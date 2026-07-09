@@ -32,7 +32,7 @@ const MainLayout = () => {
       {/* Navbar con el fondo Azul Pizarra Oscuro del login */}
       <nav style={{ width: '250px', background: '#0F172A', color: 'white', padding: '20px', display: 'flex', flexDirection: 'column', boxSizing: 'border-box'}}>
         {currentUser && (
-          <div style={{ fontSize: '0.8rem', color: '#94A3B8', marginBottom: '10px' }}>
+          <div style={{ fontSize: '0.9rem', color: '#94A3B8', marginBottom: '10px' }}>
             Usuario: <strong>{currentUser.nombre}</strong><br />
             Categoría: <span style={{ color: '#F1F5F9', fontWeight: 'bold', textTransform: 'uppercase' }}>{userRole || 'Ninguna'}</span>
           </div>
@@ -44,12 +44,13 @@ const MainLayout = () => {
         <ul style={{ listStyle: 'none', padding: 0, flex: 1, margin: 0 }}>
           {links.map((link) => (
             <li key={link.path} style={{ marginBottom: '12px' }}>
+              <hr style={{ borderColor: '#334155', width: '100%', marginBottom: '20px', marginTop: '5px' }} />
               <NavLink 
                 to={link.path} 
                 style={({ isActive }) => ({
                   color: isActive ? '#3B82F6' : '#CBD5E1', 
                   textDecoration: 'none',
-                  fontWeight: isActive ? '600' : 'normal',
+                  fontWeight: isActive ? '700' : 'normal',
                   fontSize: '0.95rem',
                   display: 'block',
                   padding: '6px 8px',
